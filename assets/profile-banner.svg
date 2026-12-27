@@ -3,6 +3,22 @@
   <title id="banner-title">Panji Setya Nur Prawira</title>
   <desc id="banner-description">Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS, with a geometric P monogram and a subtle architecture diagram.</desc>
 
+  <style>
+    .signal {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .signal {
+        display: inline;
+      }
+    }
+
+    #still:target ~ .signal {
+      display: none;
+    }
+  </style>
+
   <rect x="0.5" y="0.5" width="959" height="289" rx="19" fill="#111318" stroke="#343647"/>
   <path d="M42 34h876" stroke="#303244"/>
   <path d="M42 34h58" stroke="#a69aff" stroke-width="2"/>
@@ -21,6 +37,26 @@
     <path d="M777 134h17m-17 8h11m95-55h10m-10 51h10m-10 51h10" stroke="#7770a3"/>
     <circle cx="737" cy="138" r="3" fill="#a69aff" stroke="none"/>
     <circle cx="835" cy="138" r="3" fill="#a69aff" stroke="none"/>
+  </g>
+
+  <g id="still" aria-hidden="true"/>
+  <g class="signal" fill="#b6abff" aria-hidden="true">
+    <circle r="3.5" opacity="0">
+      <animateMotion path="M737 138H784" begin="0.35s" dur="0.95s"/>
+      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.2;0.76;1" begin="0.35s" dur="0.95s"/>
+    </circle>
+    <circle r="3.5" opacity="0">
+      <animateMotion path="M785 138H835V87H886" begin="1.3s" dur="1.85s"/>
+      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.2;0.76;1" begin="1.3s" dur="1.85s"/>
+    </circle>
+    <circle r="3.5" opacity="0">
+      <animateMotion path="M785 138H886" begin="1.65s" dur="1.45s"/>
+      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.2;0.76;1" begin="1.65s" dur="1.45s"/>
+    </circle>
+    <circle r="3.5" opacity="0">
+      <animateMotion path="M785 138H835V189H886" begin="2s" dur="1.85s"/>
+      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.2;0.76;1" begin="2s" dur="1.85s"/>
+    </circle>
   </g>
 
   <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
