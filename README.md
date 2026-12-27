@@ -1,10 +1,15 @@
-![Panji Setya Nur Prawira, Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS](assets/profile-banner.svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/profile-banner.svg#still">
+  <img src="assets/profile-banner.svg" alt="Panji Setya Nur Prawira, Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS">
+</picture>
+
+[Portfolio][portfolio] · [LinkedIn][linkedin] · [Email][email]
 
 # Panji Setya Nur Prawira
 
 **Senior Software Engineer | Backend Engineering & Multi-Tenant SaaS**
 
-Indonesia · UTC+7 · [Portfolio][portfolio] · [LinkedIn][linkedin] · [Email][email]
+Indonesia · UTC+7
 
 ## About Me
 
