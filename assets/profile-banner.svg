@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290"
+     role="img" aria-labelledby="banner-title banner-description">
+  <title id="banner-title">Panji Setya Nur Prawira</title>
+  <desc id="banner-description">Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS, with a geometric P monogram and a subtle architecture diagram.</desc>
+
+  <rect x="0.5" y="0.5" width="959" height="289" rx="19" fill="#111318" stroke="#343647"/>
+  <path d="M42 34h876" stroke="#303244"/>
+  <path d="M42 34h58" stroke="#a69aff" stroke-width="2"/>
+
+  <g transform="translate(42 55)" aria-hidden="true">
+    <rect width="48" height="48" rx="11" fill="#30264b"/>
+    <path fill="#d0c4ff" fill-rule="evenodd" d="M13 8h13a11 11 0 0 1 0 22h-6v7l-7 4V8Zm7 7v8h6a4 4 0 0 0 0-8h-6Z"/>
+  </g>
+
+  <g fill="none" stroke="#383b54" stroke-width="1.5" aria-hidden="true">
+    <path d="M737 138h27m43 0h28v-51h36m-64 51h64m-64 0h28v51h36"/>
+    <rect x="764" y="119" width="43" height="38" rx="7" fill="#1a1c29" stroke="#656091"/>
+    <rect x="871" y="73" width="34" height="28" rx="5" fill="#171925"/>
+    <rect x="871" y="124" width="34" height="28" rx="5" fill="#171925"/>
+    <rect x="871" y="175" width="34" height="28" rx="5" fill="#171925"/>
+    <path d="M777 134h17m-17 8h11m95-55h10m-10 51h10m-10 51h10" stroke="#7770a3"/>
+    <circle cx="737" cy="138" r="3" fill="#a69aff" stroke="none"/>
+    <circle cx="835" cy="138" r="3" fill="#a69aff" stroke="none"/>
+  </g>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="42" y="166" fill="#f4f3fb" font-size="50" font-weight="700" letter-spacing="-1.5">Panji Setya Nur Prawira</text>
+    <text x="42" y="211" fill="#c6bdff" font-size="35" font-weight="600">Senior Software Engineer</text>
+    <text x="42" y="252" fill="#c1c4d2" font-size="31" font-weight="500">Backend Engineering &amp; Multi-Tenant SaaS</text>
+  </g>
+</svg>
