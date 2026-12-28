@@ -1,67 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290"
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236"
      role="img" aria-labelledby="banner-title banner-description">
   <title id="banner-title">Panji Setya Nur Prawira</title>
-  <desc id="banner-description">Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS, with a geometric P monogram and a subtle architecture diagram.</desc>
-
+  <desc id="banner-description">Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS. Indigo orbits surround the P monogram.</desc>
   <style>
-    .signal {
-      display: none;
+    @keyframes orbit {
+      to { transform: rotate(360deg); }
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .signal {
-        display: inline;
-      }
+    .outer-orbit { animation: orbit 12s linear infinite; }
+    .inner-orbit { animation: orbit 8s linear infinite reverse; }
+
+    #still:target ~ .orbits .outer-orbit,
+    #still:target ~ .orbits .inner-orbit {
+      animation: none;
     }
 
-    #still:target ~ .signal {
-      display: none;
+    @media (prefers-reduced-motion: reduce) {
+      .outer-orbit, .inner-orbit { animation: none; }
     }
   </style>
 
-  <rect x="0.5" y="0.5" width="959" height="289" rx="19" fill="#111318" stroke="#343647"/>
-  <path d="M42 34h876" stroke="#303244"/>
-  <path d="M42 34h58" stroke="#a69aff" stroke-width="2"/>
+  <defs>
+    <radialGradient id="indigo" cx="85%" cy="50%" r="53%">
+      <stop stop-color="#252244"/>
+      <stop offset="1" stop-color="#111318"/>
+    </radialGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" x="816" y="118">
+      <circle r="1.2" cx="12" cy="12" fill="#656493"/>
+    </pattern>
+  </defs>
 
-  <g transform="translate(42 55)" aria-hidden="true">
-    <rect width="48" height="48" rx="11" fill="#30264b"/>
-    <path fill="#d0c4ff" fill-rule="evenodd" d="M13 8h13a11 11 0 0 1 0 22h-6v7l-7 4V8Zm7 7v8h6a4 4 0 0 0 0-8h-6Z"/>
-  </g>
-
-  <g fill="none" stroke="#383b54" stroke-width="1.5" aria-hidden="true">
-    <path d="M737 138h27m43 0h28v-51h36m-64 51h64m-64 0h28v51h36"/>
-    <rect x="764" y="119" width="43" height="38" rx="7" fill="#1a1c29" stroke="#656091"/>
-    <rect x="871" y="73" width="34" height="28" rx="5" fill="#171925"/>
-    <rect x="871" y="124" width="34" height="28" rx="5" fill="#171925"/>
-    <rect x="871" y="175" width="34" height="28" rx="5" fill="#171925"/>
-    <path d="M777 134h17m-17 8h11m95-55h10m-10 51h10m-10 51h10" stroke="#7770a3"/>
-    <circle cx="737" cy="138" r="3" fill="#a69aff" stroke="none"/>
-    <circle cx="835" cy="138" r="3" fill="#a69aff" stroke="none"/>
-  </g>
-
-  <g id="still" aria-hidden="true"/>
-  <g class="signal" fill="#b6abff" aria-hidden="true">
-    <circle r="3.5" opacity="0">
-      <animateMotion path="M737 138H784" begin="0.35s" dur="0.95s"/>
-      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.2;0.76;1" begin="0.35s" dur="0.95s"/>
-    </circle>
-    <circle r="3.5" opacity="0">
-      <animateMotion path="M785 138H835V87H886" begin="1.3s" dur="1.85s"/>
-      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.2;0.76;1" begin="1.3s" dur="1.85s"/>
-    </circle>
-    <circle r="3.5" opacity="0">
-      <animateMotion path="M785 138H886" begin="1.65s" dur="1.45s"/>
-      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.2;0.76;1" begin="1.65s" dur="1.45s"/>
-    </circle>
-    <circle r="3.5" opacity="0">
-      <animateMotion path="M785 138H835V189H886" begin="2s" dur="1.85s"/>
-      <animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.2;0.76;1" begin="2s" dur="1.85s"/>
-    </circle>
-  </g>
+  <rect x=".5" y=".5" width="959" height="235" rx="18" fill="url(#indigo)" stroke="#33364a"/>
+  <rect x="696" y="12" width="240" height="212" fill="url(#grid)" opacity=".48"/>
 
   <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
-    <text x="42" y="166" fill="#f4f3fb" font-size="50" font-weight="700" letter-spacing="-1.5">Panji Setya Nur Prawira</text>
-    <text x="42" y="211" fill="#c6bdff" font-size="35" font-weight="600">Senior Software Engineer</text>
-    <text x="42" y="252" fill="#c1c4d2" font-size="31" font-weight="500">Backend Engineering &amp; Multi-Tenant SaaS</text>
+    <text x="40" y="87" fill="#faf9ff" font-size="50" font-weight="700" letter-spacing="-1.6">Panji Setya Nur Prawira</text>
+    <text x="40" y="137" fill="#c3baff" font-size="34" font-weight="600">Senior Software Engineer</text>
+    <text x="40" y="181" fill="#d1d2df" font-size="30">Backend Engineering &amp; Multi-Tenant SaaS</text>
+  </g>
+
+  <g id="still"/>
+  <g class="orbits" transform="translate(816 118)" aria-hidden="true">
+    <g fill="none" stroke="#515077">
+      <circle r="94"/>
+      <circle r="70"/>
+      <path d="M-111 0h62m98 0h62M0-111v62m0 98v62" opacity=".6"/>
+    </g>
+    <g class="outer-orbit">
+      <path d="M0-94A94 94 0 0 1 94 0" fill="none" stroke="#8c80ef" stroke-width="3"/>
+      <circle cx="94" r="6" fill="#d6cdff"/>
+      <circle cx="-94" r="4" fill="#9b8cff"/>
+    </g>
+    <g class="inner-orbit">
+      <path d="M-70 0A70 70 0 0 0 0 70" fill="none" stroke="#a79aff" stroke-width="3"/>
+      <circle cy="70" r="5" fill="#eeeaff"/>
+      <circle cy="-70" r="3" fill="#b8abff"/>
+    </g>
+    <g transform="translate(-48 -48) scale(2)">
+      <rect width="48" height="48" rx="12" fill="#30264b" stroke="#8274cf" stroke-width=".8"/>
+      <path fill="#d0c4ff" fill-rule="evenodd" d="M13 8h13a11 11 0 0 1 0 22h-6v7l-7 4V8Zm7 7v8h6a4 4 0 0 0 0-8h-6Z"/>
+    </g>
   </g>
 </svg>
