@@ -1,22 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236"
      role="img" aria-labelledby="banner-title banner-description">
   <title id="banner-title">Panji Setya Nur Prawira</title>
-  <desc id="banner-description">Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS. Indigo orbits surround the P monogram.</desc>
+  <desc id="banner-description">Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS. An application server connects to three separate tenant databases.</desc>
   <style>
-    @keyframes orbit {
-      to { transform: rotate(360deg); }
+    @keyframes transmit {
+      from { stroke-dashoffset: 16; }
+      to { stroke-dashoffset: -100; }
     }
 
-    .outer-orbit { animation: orbit 12s linear infinite; }
-    .inner-orbit { animation: orbit 8s linear infinite reverse; }
-
-    #still:target ~ .orbits .outer-orbit,
-    #still:target ~ .orbits .inner-orbit {
-      animation: none;
+    @keyframes receive {
+      0%, 70%, 100% { opacity: 0; }
+      84% { opacity: 1; }
     }
+
+    .packet {
+      stroke-dasharray: 16 100;
+      animation: transmit 2.4s linear infinite;
+    }
+
+    .activity {
+      opacity: 0;
+      animation: receive 2.4s ease-in-out infinite;
+    }
+
+    .middle { animation-delay: -0.8s; }
+    .lower { animation-delay: -1.6s; }
+
+    #still:target ~ .diagram .signals { display: none; }
 
     @media (prefers-reduced-motion: reduce) {
-      .outer-orbit, .inner-orbit { animation: none; }
+      #play:not(:target) ~ .diagram .signals { display: none; }
     }
   </style>
 
@@ -28,6 +41,16 @@
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" x="816" y="118">
       <circle r="1.2" cx="12" cy="12" fill="#656493"/>
     </pattern>
+    <g id="tenant" stroke-width="1.8">
+      <rect x="-27" y="-26" width="54" height="52" rx="12" fill="#1e1d35" stroke="#6a639f"/>
+      <g fill="none" stroke="#c5bcff">
+        <ellipse cy="-10" rx="13" ry="5" fill="#39335c"/>
+        <path d="M-13-10V10a13 5 0 0 0 26 0V-10M-13 0a13 5 0 0 0 26 0"/>
+      </g>
+    </g>
+    <path id="upper-route" pathLength="100" d="M773 104H796Q809 104 809 91V61Q809 48 822 48H866"/>
+    <path id="middle-route" pathLength="100" d="M773 118H866"/>
+    <path id="lower-route" pathLength="100" d="M773 132H796Q809 132 809 145V175Q809 188 822 188H866"/>
   </defs>
 
   <rect x=".5" y=".5" width="959" height="235" rx="18" fill="url(#indigo)" stroke="#33364a"/>
@@ -40,25 +63,37 @@
   </g>
 
   <g id="still"/>
-  <g class="orbits" transform="translate(816 118)" aria-hidden="true">
-    <g fill="none" stroke="#515077">
-      <circle r="94"/>
-      <circle r="70"/>
-      <path d="M-111 0h62m98 0h62M0-111v62m0 98v62" opacity=".6"/>
+  <g id="play"/>
+  <g class="diagram" aria-hidden="true">
+    <g fill="none" stroke="#7771ae" stroke-width="2">
+      <use href="#upper-route"/>
+      <use href="#middle-route"/>
+      <use href="#lower-route"/>
     </g>
-    <g class="outer-orbit">
-      <path d="M0-94A94 94 0 0 1 94 0" fill="none" stroke="#8c80ef" stroke-width="3"/>
-      <circle cx="94" r="6" fill="#d6cdff"/>
-      <circle cx="-94" r="4" fill="#9b8cff"/>
+    <use href="#tenant" x="893" y="48"/>
+    <use href="#tenant" x="893" y="118"/>
+    <use href="#tenant" x="893" y="188"/>
+    <g class="signals">
+      <g fill="none" stroke="#e0dcff" stroke-width="6" stroke-linecap="round">
+        <g class="packet"><use href="#upper-route"/></g>
+        <g class="packet middle"><use href="#middle-route"/></g>
+        <g class="packet lower"><use href="#lower-route"/></g>
+      </g>
+      <g fill="#9985ff" fill-opacity=".22" stroke="#c9bcff" stroke-width="2">
+        <rect class="activity" x="866" y="22" width="54" height="52" rx="12"/>
+        <rect class="activity middle" x="866" y="92" width="54" height="52" rx="12"/>
+        <rect class="activity lower" x="866" y="162" width="54" height="52" rx="12"/>
+      </g>
     </g>
-    <g class="inner-orbit">
-      <path d="M-70 0A70 70 0 0 0 0 70" fill="none" stroke="#a79aff" stroke-width="3"/>
-      <circle cy="70" r="5" fill="#eeeaff"/>
-      <circle cy="-70" r="3" fill="#b8abff"/>
-    </g>
-    <g transform="translate(-48 -48) scale(2)">
-      <rect width="48" height="48" rx="12" fill="#30264b" stroke="#8274cf" stroke-width=".8"/>
-      <path fill="#d0c4ff" fill-rule="evenodd" d="M13 8h13a11 11 0 0 1 0 22h-6v7l-7 4V8Zm7 7v8h6a4 4 0 0 0 0-8h-6Z"/>
+    <g transform="translate(701 82)">
+      <rect width="72" height="72" rx="16" fill="#30294e" stroke="#9b8ce6" stroke-width="2"/>
+      <g fill="#211e37" stroke="#d0c4ff" stroke-width="2">
+        <rect x="14" y="15" width="44" height="17" rx="5"/>
+        <rect x="14" y="40" width="44" height="17" rx="5"/>
+        <path d="M33 24h17M33 49h17" stroke-linecap="round"/>
+      </g>
+      <circle cx="23" cy="24" r="3" fill="#b3a4ff"/>
+      <circle cx="23" cy="49" r="3" fill="#b3a4ff"/>
     </g>
   </g>
 </svg>
