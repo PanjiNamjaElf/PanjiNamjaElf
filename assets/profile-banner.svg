@@ -1,99 +1,183 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236"
-     role="img" aria-labelledby="banner-title banner-description">
-  <title id="banner-title">Panji Setya Nur Prawira</title>
-  <desc id="banner-description">Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS. An application server connects to three separate tenant databases.</desc>
-  <style>
-    @keyframes transmit {
-      from { stroke-dashoffset: 16; }
-      to { stroke-dashoffset: -100; }
-    }
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="236" viewBox="0 0 960 236" role="img"
+     aria-labelledby="banner-title banner-description">
+    <title id="banner-title">Panji Setya Nur Prawira</title>
+    <desc id="banner-description">Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS. An
+        application server routes isolated requests to three tenant databases and receives responses.
+    </desc>
+    <style>
+        @keyframes transmit {
+        from { stroke-dashoffset: 22; }
+        to { stroke-dashoffset: -100; }
+        }
 
-    @keyframes receive {
-      0%, 70%, 100% { opacity: 0; }
-      84% { opacity: 1; }
-    }
+        @keyframes ack {
+        from { stroke-dashoffset: -100; }
+        to { stroke-dashoffset: 22; }
+        }
 
-    .packet {
-      stroke-dasharray: 16 100;
-      animation: transmit 2.4s linear infinite;
-    }
+        @keyframes receive {
+        0%, 66%, 100% { opacity: 0; }
+        82% { opacity: 1; }
+        }
 
-    .activity {
-      opacity: 0;
-      animation: receive 2.4s ease-in-out infinite;
-    }
+        @keyframes ledPulse {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+        }
 
-    .middle { animation-delay: -0.8s; }
-    .lower { animation-delay: -1.6s; }
+        /* Muncul sekali lalu berhenti (forwards) */
+        @keyframes lineReveal {
+        from { opacity: 0; transform: translateX(-14px); }
+        to { opacity: 1; transform: translateX(0); }
+        }
 
-    #still:target ~ .diagram .signals { display: none; }
+        .line-1, .line-2, .line-3 {
+        opacity: 0;
+        transform-box: fill-box;
+        animation: lineReveal 0.65s ease-out forwards;
+        }
+        .line-2 { animation-delay: 0.35s; }
+        .line-3 { animation-delay: 0.7s; }
 
-    @media (prefers-reduced-motion: reduce) {
-      #play:not(:target) ~ .diagram .signals { display: none; }
-    }
-  </style>
+        .packet {
+        stroke-dasharray: 22 100;
+        animation: transmit 2.2s linear infinite;
+        }
 
-  <defs>
-    <radialGradient id="indigo" cx="85%" cy="50%" r="53%">
-      <stop stop-color="#252244"/>
-      <stop offset="1" stop-color="#111318"/>
-    </radialGradient>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" x="816" y="118">
-      <circle r="1.2" cx="12" cy="12" fill="#656493"/>
-    </pattern>
-    <g id="tenant" stroke-width="1.8">
-      <rect x="-27" y="-26" width="54" height="52" rx="12" fill="#1e1d35" stroke="#6a639f"/>
-      <g fill="none" stroke="#c5bcff">
-        <ellipse cy="-10" rx="13" ry="5" fill="#39335c"/>
-        <path d="M-13-10V10a13 5 0 0 0 26 0V-10M-13 0a13 5 0 0 0 26 0"/>
-      </g>
+        .packet-ack {
+        stroke-dasharray: 10 100;
+        opacity: 0.75;
+        animation: ack 2.2s linear infinite;
+        }
+
+        .activity {
+        opacity: 0;
+        animation: receive 2.2s ease-in-out infinite;
+        }
+
+        .led {
+        animation: ledPulse 1.5s ease-in-out infinite;
+        }
+        .led-delay {
+        animation-delay: -0.75s;
+        }
+
+        .middle { animation-delay: -0.73s; }
+        .lower { animation-delay: -1.46s; }
+    </style>
+
+    <defs>
+        <radialGradient id="indigo" cx="85%" cy="50%" r="56%">
+            <stop offset="0%" stop-color="#2e2859"/>
+            <stop offset="55%" stop-color="#19192c"/>
+            <stop offset="100%" stop-color="#101218"/>
+        </radialGradient>
+
+        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" x="816" y="118">
+            <circle r="1.2" cx="12" cy="12" fill="#656493"/>
+        </pattern>
+
+        <g id="tenant" stroke-width="1.8">
+            <rect x="-27" y="-26" width="54" height="52" rx="12" fill="#1e1d35" stroke="#6a639f"/>
+            <g fill="none" stroke="#c5bcff">
+                <ellipse cy="-10" rx="13" ry="5" fill="#39335c"/>
+                <path d="M-13-10V10a13 5 0 0 0 26 0V-10M-13 0a13 5 0 0 0 26 0"/>
+            </g>
+        </g>
+
+        <path id="upper-route" pathLength="100" d="M773 104H796Q809 104 809 91V61Q809 48 822 48H866"/>
+        <path id="middle-route" pathLength="100" d="M773 118H866"/>
+        <path id="lower-route" pathLength="100" d="M773 132H796Q809 132 809 145V175Q809 188 822 188H866"/>
+    </defs>
+
+    <rect x=".5" y=".5" width="959" height="235" rx="18" fill="url(#indigo)" stroke="#4c4775" stroke-width="1.2"/>
+    <rect x="696" y="12" width="240" height="212" fill="url(#grid)" opacity=".48"/>
+
+
+    <g font-family="system-ui, -apple-system, &#39;Segoe UI&#39;, sans-serif">
+        <text class="line-1" x="40" y="87" fill="#faf9ff" font-size="50" font-weight="700" letter-spacing="-1.6">Panji
+            Setya Nur Prawira
+        </text>
+        <text class="line-2" x="40" y="137" fill="#c3baff" font-size="34" font-weight="600">Senior Software Engineer
+        </text>
+        <text class="line-3" x="40" y="181" fill="#d1d2df" font-size="30">Backend Engineering &amp; Multi-Tenant SaaS
+        </text>
     </g>
-    <path id="upper-route" pathLength="100" d="M773 104H796Q809 104 809 91V61Q809 48 822 48H866"/>
-    <path id="middle-route" pathLength="100" d="M773 118H866"/>
-    <path id="lower-route" pathLength="100" d="M773 132H796Q809 132 809 145V175Q809 188 822 188H866"/>
-  </defs>
 
-  <rect x=".5" y=".5" width="959" height="235" rx="18" fill="url(#indigo)" stroke="#33364a"/>
-  <rect x="696" y="12" width="240" height="212" fill="url(#grid)" opacity=".48"/>
 
-  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
-    <text x="40" y="87" fill="#faf9ff" font-size="50" font-weight="700" letter-spacing="-1.6">Panji Setya Nur Prawira</text>
-    <text x="40" y="137" fill="#c3baff" font-size="34" font-weight="600">Senior Software Engineer</text>
-    <text x="40" y="181" fill="#d1d2df" font-size="30">Backend Engineering &amp; Multi-Tenant SaaS</text>
-  </g>
+    <g class="diagram" aria-hidden="true">
+        <g fill="none" stroke="#5b5588" stroke-width="2">
+            <use href="#upper-route"/>
+            <use href="#middle-route"/>
+            <use href="#lower-route"/>
+        </g>
 
-  <g id="still"/>
-  <g id="play"/>
-  <g class="diagram" aria-hidden="true">
-    <g fill="none" stroke="#7771ae" stroke-width="2">
-      <use href="#upper-route"/>
-      <use href="#middle-route"/>
-      <use href="#lower-route"/>
+        <use href="#tenant" x="893" y="48"/>
+        <use href="#tenant" x="893" y="118"/>
+        <use href="#tenant" x="893" y="188"/>
+
+        <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#a89ee6"
+           text-anchor="middle">
+            <text x="893" y="86">T1</text>
+            <text x="893" y="156">T2</text>
+            <text x="893" y="226">T3</text>
+        </g>
+
+        <g class="signals">
+
+            <g fill="none" stroke="#b8abff" stroke-width="7" stroke-linecap="round" opacity="0.45">
+                <g class="packet">
+                    <use href="#upper-route"/>
+                </g>
+                <g class="packet middle">
+                    <use href="#middle-route"/>
+                </g>
+                <g class="packet lower">
+                    <use href="#lower-route"/>
+                </g>
+            </g>
+            <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+                <g class="packet">
+                    <use href="#upper-route"/>
+                </g>
+                <g class="packet middle">
+                    <use href="#middle-route"/>
+                </g>
+                <g class="packet lower">
+                    <use href="#lower-route"/>
+                </g>
+            </g>
+
+
+            <g fill="none" stroke="#7cf2d4" stroke-width="2.2" stroke-linecap="round">
+                <g class="packet-ack">
+                    <use href="#upper-route"/>
+                </g>
+                <g class="packet-ack middle">
+                    <use href="#middle-route"/>
+                </g>
+                <g class="packet-ack lower">
+                    <use href="#lower-route"/>
+                </g>
+            </g>
+
+
+            <g fill="#9985ff" fill-opacity=".25" stroke="#dcd3ff" stroke-width="2">
+                <rect class="activity" x="866" y="22" width="54" height="52" rx="12"/>
+                <rect class="activity middle" x="866" y="92" width="54" height="52" rx="12"/>
+                <rect class="activity lower" x="866" y="162" width="54" height="52" rx="12"/>
+            </g>
+        </g>
+
+        <g transform="translate(701 82)">
+            <rect width="72" height="72" rx="16" fill="#30294e" stroke="#9b8ce6" stroke-width="2"/>
+            <g fill="#211e37" stroke="#d0c4ff" stroke-width="2">
+                <rect x="14" y="15" width="44" height="17" rx="5"/>
+                <rect x="14" y="40" width="44" height="17" rx="5"/>
+                <path d="M33 24h17M33 49h17" stroke-linecap="round"/>
+            </g>
+            <circle class="led" cx="23" cy="24" r="3.2" fill="#c7b9ff"/>
+            <circle class="led led-delay" cx="23" cy="49" r="3.2" fill="#7cf2d4"/>
+        </g>
     </g>
-    <use href="#tenant" x="893" y="48"/>
-    <use href="#tenant" x="893" y="118"/>
-    <use href="#tenant" x="893" y="188"/>
-    <g class="signals">
-      <g fill="none" stroke="#e0dcff" stroke-width="6" stroke-linecap="round">
-        <g class="packet"><use href="#upper-route"/></g>
-        <g class="packet middle"><use href="#middle-route"/></g>
-        <g class="packet lower"><use href="#lower-route"/></g>
-      </g>
-      <g fill="#9985ff" fill-opacity=".22" stroke="#c9bcff" stroke-width="2">
-        <rect class="activity" x="866" y="22" width="54" height="52" rx="12"/>
-        <rect class="activity middle" x="866" y="92" width="54" height="52" rx="12"/>
-        <rect class="activity lower" x="866" y="162" width="54" height="52" rx="12"/>
-      </g>
-    </g>
-    <g transform="translate(701 82)">
-      <rect width="72" height="72" rx="16" fill="#30294e" stroke="#9b8ce6" stroke-width="2"/>
-      <g fill="#211e37" stroke="#d0c4ff" stroke-width="2">
-        <rect x="14" y="15" width="44" height="17" rx="5"/>
-        <rect x="14" y="40" width="44" height="17" rx="5"/>
-        <path d="M33 24h17M33 49h17" stroke-linecap="round"/>
-      </g>
-      <circle cx="23" cy="24" r="3" fill="#b3a4ff"/>
-      <circle cx="23" cy="49" r="3" fill="#b3a4ff"/>
-    </g>
-  </g>
 </svg>
