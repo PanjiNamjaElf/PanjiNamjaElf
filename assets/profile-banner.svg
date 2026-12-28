@@ -2,7 +2,7 @@
      aria-labelledby="banner-title banner-description">
     <title id="banner-title">Panji Setya Nur Prawira</title>
     <desc id="banner-description">Senior Software Engineer specializing in Backend Engineering and Multi-Tenant SaaS. An
-        application server routes isolated requests to three tenant databases and receives responses.
+        application server routes isolated requests to three tenant databases and receives acknowledgements.
     </desc>
     <style>
         @keyframes transmit {
@@ -20,12 +20,16 @@
         82% { opacity: 1; }
         }
 
+        @keyframes ringPulse {
+        0%, 64%, 100% { opacity: 0; transform: scale(0.96); }
+        82% { opacity: 0.55; transform: scale(1.07); }
+        }
+
         @keyframes ledPulse {
-        0%, 100% { opacity: 0.4; }
+        0%, 100% { opacity: 0.35; }
         50% { opacity: 1; }
         }
 
-        /* Muncul sekali lalu berhenti (forwards) */
         @keyframes lineReveal {
         from { opacity: 0; transform: translateX(-14px); }
         to { opacity: 1; transform: translateX(0); }
@@ -36,40 +40,48 @@
         transform-box: fill-box;
         animation: lineReveal 0.65s ease-out forwards;
         }
-        .line-2 { animation-delay: 0.35s; }
-        .line-3 { animation-delay: 0.7s; }
+        .line-2 { animation-delay: 0.28s; }
+        .line-3 { animation-delay: 0.56s; }
 
         .packet {
         stroke-dasharray: 22 100;
-        animation: transmit 2.2s linear infinite;
+        animation: transmit 2.4s linear infinite;
         }
 
         .packet-ack {
         stroke-dasharray: 10 100;
-        opacity: 0.75;
-        animation: ack 2.2s linear infinite;
+        opacity: 0.62;
+        animation: ack 2.4s linear infinite;
         }
 
         .activity {
         opacity: 0;
-        animation: receive 2.2s ease-in-out infinite;
+        animation: receive 2.4s ease-in-out infinite;
+        }
+
+        .tenant-ring {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: ringPulse 2.4s ease-out infinite;
         }
 
         .led {
-        animation: ledPulse 1.5s ease-in-out infinite;
+        animation: ledPulse 1.6s ease-in-out infinite;
         }
         .led-delay {
-        animation-delay: -0.75s;
+        animation-delay: -0.8s;
         }
 
-        .middle { animation-delay: -0.73s; }
-        .lower { animation-delay: -1.46s; }
+        /* Urutan atas -&gt; bawah: upper (0s) -&gt; middle (0.8s) -&gt; lower (1.6s) */
+        .middle { animation-delay: 0.8s; }
+        .lower { animation-delay: 1.6s; }
     </style>
 
     <defs>
         <radialGradient id="indigo" cx="85%" cy="50%" r="56%">
-            <stop offset="0%" stop-color="#2e2859"/>
-            <stop offset="55%" stop-color="#19192c"/>
+            <stop offset="0%" stop-color="#2b2652"/>
+            <stop offset="55%" stop-color="#18182a"/>
             <stop offset="100%" stop-color="#101218"/>
         </radialGradient>
 
@@ -106,10 +118,21 @@
 
 
     <g class="diagram" aria-hidden="true">
+
+        <rect x="694" y="16" width="242" height="204" rx="16" fill="none" stroke="#3b3859" stroke-width="1"
+              stroke-dasharray="4 4" opacity=".65"/>
+
         <g fill="none" stroke="#5b5588" stroke-width="2">
             <use href="#upper-route"/>
             <use href="#middle-route"/>
             <use href="#lower-route"/>
+        </g>
+
+
+        <g fill="none" stroke="#b5a6ff" stroke-width="1.4">
+            <rect class="tenant-ring" x="862" y="18" width="62" height="60" rx="15"/>
+            <rect class="tenant-ring middle" x="862" y="88" width="62" height="60" rx="15"/>
+            <rect class="tenant-ring lower" x="862" y="158" width="62" height="60" rx="15"/>
         </g>
 
         <use href="#tenant" x="893" y="48"/>
@@ -125,7 +148,7 @@
 
         <g class="signals">
 
-            <g fill="none" stroke="#b8abff" stroke-width="7" stroke-linecap="round" opacity="0.45">
+            <g fill="none" stroke="#b8abff" stroke-width="7" stroke-linecap="round" opacity="0.42">
                 <g class="packet">
                     <use href="#upper-route"/>
                 </g>
@@ -149,7 +172,7 @@
             </g>
 
 
-            <g fill="none" stroke="#7cf2d4" stroke-width="2.2" stroke-linecap="round">
+            <g fill="none" stroke="#7cf2d4" stroke-width="2.1" stroke-linecap="round">
                 <g class="packet-ack">
                     <use href="#upper-route"/>
                 </g>
@@ -162,12 +185,13 @@
             </g>
 
 
-            <g fill="#9985ff" fill-opacity=".25" stroke="#dcd3ff" stroke-width="2">
+            <g fill="#9985ff" fill-opacity=".24" stroke="#dcd3ff" stroke-width="2">
                 <rect class="activity" x="866" y="22" width="54" height="52" rx="12"/>
                 <rect class="activity middle" x="866" y="92" width="54" height="52" rx="12"/>
                 <rect class="activity lower" x="866" y="162" width="54" height="52" rx="12"/>
             </g>
         </g>
+
 
         <g transform="translate(701 82)">
             <rect width="72" height="72" rx="16" fill="#30294e" stroke="#9b8ce6" stroke-width="2"/>
